@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { MapPin, Check, ArrowRight } from "lucide-react";
+import { MapPin, Check, ArrowRight, Clock } from "lucide-react";
 import { GetStarted } from "@/components/GetStarted";
-import { states } from "@/lib/states";
+import { allStates, isServed, servedStatesSentence } from "@/lib/states";
 
 export function StateChecker() {
   const [slug, setSlug] = useState("");
-  const selected = states.find((s) => s.slug === slug);
+  const selected = allStates.find((s) => s.slug === slug);
+  const served = selected ? isServed(selected.slug) : false;
 
   return (
     <div className="relative overflow-hidden rounded-3xl bg-ink-950 p-8 text-white sm:p-12">
@@ -22,7 +23,7 @@ export function StateChecker() {
           Is TRT Boost available where you live?
         </h2>
         <p className="mt-3 text-ink-300">
-          We currently serve patients in VA, MD, CT, CO, and MO. Select your state to check availability.
+          {`We currently serve men in ${servedStatesSentence}. Select your state to check.`}
         </p>
 
         <div className="mx-auto mt-8 max-w-md">
@@ -36,14 +37,28 @@ export function StateChecker() {
             className="h-13 w-full rounded-full border border-white/15 bg-white/10 px-5 py-3.5 text-[15px] text-white outline-none backdrop-blur focus:border-brand-400 [&>option]:text-ink-900"
           >
             <option value="">Select your state…</option>
-            {states.map((s) => (
+            {allStates.map((s) => (
               <option key={s.slug} value={s.slug}>
                 {s.name}
               </option>
             ))}
           </select>
 
-          {selected && (
+          {selected && !served && (
+            <div className="animate-rise mt-6 rounded-2xl border border-white/15 bg-white/5 p-6">
+              <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-white/10 text-brand-300">
+                <Clock className="size-6" />
+              </span>
+              <p className="mt-4 font-semibold text-white">
+                We&apos;re not in {selected.name} yet.
+              </p>
+              <p className="mt-1 text-sm text-ink-300">
+                {`Right now TRT Boost serves ${servedStatesSentence}. We're expanding — check back soon.`}
+              </p>
+            </div>
+          )}
+
+          {selected && served && (
             <div className="animate-rise mt-6 rounded-2xl border border-brand-500/30 bg-brand-500/10 p-6">
               <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-brand-500 text-ink-950">
                 <Check className="size-6" />

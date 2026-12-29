@@ -3,7 +3,7 @@ export type Faq = { q: string; a: string };
 export const faqs: Faq[] = [
   {
     q: "What is TRT Boost?",
-    a: "TRT Boost is a telehealth platform for men's health. We connect you with licensed providers who evaluate your symptoms and lab work and, when clinically appropriate, prescribe treatments for low testosterone, ED, hair loss, weight management, and more — delivered discreetly to your door.",
+    a: "TRT Boost is an online-only men's health clinic. There's no office to visit. We connect you with licensed providers who evaluate your symptoms and lab work and, when clinically appropriate, prescribe treatments for low testosterone, ED, hair loss, weight management, and more — delivered discreetly to your door.",
   },
   {
     q: "Is this legitimate, doctor-prescribed treatment?",
@@ -31,6 +31,6 @@ export const faqs: Faq[] = [
   },
   {
     q: "Which states do you serve?",
-    a: "TRT Boost currently serves patients in Virginia, Maryland, Connecticut, Colorado, and Missouri, where our providers are licensed to deliver telehealth services.",
+    a: "TRT Boost currently provides care to men who live in Virginia, Maryland, Connecticut, Colorado, and Missouri. Your provider is licensed in your state, and medication ships only to an address in a state we serve.",
   },
 ];

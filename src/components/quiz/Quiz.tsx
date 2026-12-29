@@ -15,6 +15,7 @@ import {
 import { Wordmark } from "@/components/brand/Wordmark";
 import { chatEnabled, OPTIMANTRA_BOOKING_URL, site } from "@/lib/site";
 import { cn } from "@/lib/cn";
+import { states, servedStatesSentence } from "@/lib/states";
 
 type Option = { value: string; label: string; hint?: string };
 type Step = {
@@ -25,6 +26,8 @@ type Step = {
   options: Option[];
   /** answering with this value ends the flow as ineligible */
   disqualifyOn?: string;
+  disqualifyTitle?: string;
+  disqualifyBody?: string;
 };
 
 const steps: Step[] = [
@@ -43,29 +46,16 @@ const steps: Step[] = [
     ],
   },
   {
-    id: "goals",
-    question: "Which areas do you want to improve?",
-    subtitle: "Select all that apply.",
-    type: "multi",
-    options: [
-      { value: "energy", label: "Energy levels" },
-      { value: "libido", label: "Libido & drive" },
-      { value: "muscle", label: "Muscle & strength" },
-      { value: "mood", label: "Mood & focus" },
-      { value: "weight", label: "Weight & metabolism" },
-      { value: "sleep", label: "Sleep & recovery" },
-      { value: "confidence", label: "Confidence" },
-      { value: "hair", label: "Hair & appearance" },
-    ],
-  },
-  {
-    id: "experience",
-    question: "Have you done hormone therapy before?",
+    id: "state",
+    question: "Which state do you live in?",
+    subtitle: "Your provider must be licensed in the state where you live.",
     type: "single",
+    disqualifyOn: "other",
+    disqualifyTitle: "We're not in your state yet",
+    disqualifyBody: `TRT Boost currently provides care in ${servedStatesSentence}. We're expanding, so please check back soon.`,
     options: [
-      { value: "current", label: "Yes — I'm currently on treatment" },
-      { value: "past", label: "Yes — in the past" },
-      { value: "never", label: "No — this would be my first time" },
+      ...states.map((st) => ({ value: st.abbr, label: st.name })),
+      { value: "other", label: "Another state" },
     ],
   },
   {
@@ -82,12 +72,14 @@ const steps: Step[] = [
   {
     id: "eligibility",
     question: "A couple of quick checks",
-    subtitle: "TRT Boost provides care to men 18 and older who reside in the United States.",
+    subtitle: "TRT Boost provides care to men 18 and older.",
     type: "single",
     disqualifyOn: "no",
+    disqualifyTitle: "We're not able to help just yet",
+    disqualifyBody: "TRT Boost currently provides care to men 18 and older. If that changes, we'd love to welcome you.",
     options: [
-      { value: "yes", label: "I'm 18+ and a U.S. resident" },
-      { value: "no", label: "Neither of these applies to me" },
+      { value: "yes", label: "I'm a man aged 18 or older" },
+      { value: "no", label: "This doesn't apply to me" },
     ],
   },
 ];
@@ -105,7 +97,7 @@ export function Quiz() {
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string | string[]>>({});
   const [done, setDone] = useState(false);
-  const [ineligible, setIneligible] = useState(false);
+  const [ineligible, setIneligible] = useState<Step | null>(null);
 
   const total = steps.length;
   const step = steps[index];
@@ -121,7 +113,7 @@ export function Quiz() {
   function back() {
     if (done) {
       setDone(false);
-      setIneligible(false);
+      setIneligible(null);
       return;
     }
     setIndex((i) => Math.max(0, i - 1));
@@ -130,7 +122,7 @@ export function Quiz() {
   function chooseSingle(value: string) {
     setAnswers((a) => ({ ...a, [step.id]: value }));
     if (step.disqualifyOn && value === step.disqualifyOn) {
-      setIneligible(true);
+      setIneligible(step);
       setDone(true);
       return;
     }
@@ -180,9 +172,9 @@ export function Quiz() {
       {done ? (
         ineligible ? (
           <Result
-            eyebrow="Thanks for your honesty"
-            title="We're not able to help just yet"
-            body="TRT Boost currently provides care to men 18 and older who reside in the United States. If that changes, we'd love to welcome you."
+            eyebrow="Thanks for checking"
+            title={ineligible.disqualifyTitle ?? "We're not able to help just yet"}
+            body={ineligible.disqualifyBody ?? ""}
           >
             <Link
               href="/"
@@ -193,8 +185,8 @@ export function Quiz() {
           </Result>
         ) : (
           <Result
-            eyebrow="You're a great fit"
-            title="Your personalized plan is ready"
+            eyebrow="You're all set"
+            title="Next: book your online visit"
             body={
               <>
                 Based on your answers, a licensed provider will review your goals

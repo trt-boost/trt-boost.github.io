@@ -1,26 +1,31 @@
-import { ClipboardList, Stethoscope, Truck } from "lucide-react";
+import { ClipboardList, FlaskConical, Stethoscope, Truck } from "lucide-react";
 
 const steps = [
   {
     icon: ClipboardList,
-    title: "Complete your online visit",
-    body: "Answer a few questions about your health and goals in minutes — no waiting rooms. Add lab work if needed; we make it easy.",
+    title: "Answer a few questions",
+    body: "Tell us what you'd like help with. It takes about two minutes on your phone or computer.",
+  },
+  {
+    icon: FlaskConical,
+    title: "Get your labs",
+    body: "Already have recent bloodwork? Send it over. If not, we'll help you get tested near you.",
   },
   {
     icon: Stethoscope,
-    title: "A licensed provider reviews",
-    body: "A provider licensed in your state reviews your intake and labs, then builds a treatment plan and prescribes when it's appropriate.",
+    title: "Meet your provider online",
+    body: "A provider licensed in your state reviews your results by video and builds a plan if treatment is right for you.",
   },
   {
     icon: Truck,
-    title: "Delivered to your door",
-    body: "Your medication ships free and discreet from a licensed U.S. pharmacy, with ongoing check-ins, refills, and dose adjustments.",
+    title: "Treatment at your door",
+    body: "Your prescription ships discreetly from a licensed U.S. pharmacy, with check-ins and refills handled online.",
   },
 ];
 
 export function HowItWorks({ withNumbers = true }: { withNumbers?: boolean }) {
   return (
-    <div className="grid gap-6 md:grid-cols-3">
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {steps.map((step, i) => (
         <div
           key={step.title}

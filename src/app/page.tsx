@@ -1,242 +1,203 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Star, Check, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  ShieldCheck,
+  Pill,
+  Receipt,
+  Video,
+  Package,
+  MessageCircle,
+  Clock,
+  MapPin,
+} from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { GetStarted } from "@/components/GetStarted";
 import { ButtonLink } from "@/components/ui/Button";
-import { Marquee } from "@/components/marketing/Marquee";
-import { Stats } from "@/components/marketing/Stats";
 import { CategoryCard } from "@/components/marketing/CategoryCard";
-import { ProductShowcase } from "@/components/marketing/ProductShowcase";
-import { Comparison } from "@/components/marketing/Comparison";
 import { HowItWorks } from "@/components/marketing/HowItWorks";
 import { StateChecker } from "@/components/marketing/StateChecker";
-import { ArticleCard } from "@/components/marketing/ArticleCard";
 import { CtaBand } from "@/components/marketing/CtaBand";
 import { FaqList } from "@/components/marketing/Faq";
-import { Logo } from "@/components/brand/Logo";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { categories } from "@/lib/catalog";
-import { articlesByDate } from "@/lib/articles";
+import { categories, startingPrice } from "@/lib/catalog";
 import { formatPrice } from "@/lib/format";
 import { faqs } from "@/lib/faq";
 import { faqSchema } from "@/lib/seo";
+import { states } from "@/lib/states";
+
+/** One headline product per category for the pricing snapshot. */
+const featured = categories.map((c) => {
+  const product = c.products.find((p) => p.popular) ?? c.products[0];
+  return {
+    category: c.name,
+    href: `/treatments/${c.slug}`,
+    name: product.name,
+    price: startingPrice(product),
+    multi: product.variants.length > 1,
+  };
+});
+
+const homeFaqs = [
+  faqs.find((f) => f.q === "Which states do you serve?"),
+  ...faqs.filter((f) => f.q !== "Which states do you serve?").slice(0, 5),
+].filter((f): f is (typeof faqs)[number] => Boolean(f));
+
+const whyOnline = [
+  {
+    icon: Clock,
+    title: "No waiting rooms",
+    body: "Start from your couch in about two minutes. No office, no commute.",
+  },
+  {
+    icon: Video,
+    title: "Video visits",
+    body: "Meet a provider licensed in your state, on your schedule.",
+  },
+  {
+    icon: Package,
+    title: "Discreet delivery",
+    body: "Plain packaging from a licensed U.S. pharmacy, straight to your door.",
+  },
+  {
+    icon: MessageCircle,
+    title: "Ongoing care",
+    body: "Check-ins, refills, and dose changes are all handled online.",
+  },
+];
 
 export default function HomePage() {
   return (
     <>
-      <JsonLd data={faqSchema(faqs.slice(0, 6))} />
-      {/* ============ HERO ============ */}
+      <JsonLd data={faqSchema(homeFaqs)} />
+
+      {/* ============ HERO: one message, one button ============ */}
       <section className="hero-mesh grain relative overflow-hidden">
-        <div className="animate-mesh pointer-events-none absolute inset-0">
+        <div className="pointer-events-none absolute inset-0">
           <div className="absolute -right-24 top-0 size-[520px] rounded-full bg-brand-500/20 blur-[120px]" />
           <div className="absolute -left-40 bottom-0 size-[460px] rounded-full bg-brand-700/20 blur-[120px]" />
         </div>
-        <div className="bg-grid-brand absolute inset-0 opacity-40" />
 
         <Container className="relative">
-          <div className="grid items-center gap-14 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
-            {/* Left */}
+          <div className="grid items-center gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
             <div>
-              <div className="animate-rise">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-ink-200 backdrop-blur">
-                  <span className="flex">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="size-3.5 fill-brand-400 text-brand-400" />
-                    ))}
-                  </span>
-                  Doctor-trusted men&apos;s health
-                </span>
-              </div>
+              <span className="animate-rise inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-ink-200 backdrop-blur">
+                <MapPin className="size-3.5 text-brand-400" />
+                Online clinic for men in {states.map((s) => s.abbr).join(" · ")}
+              </span>
 
-              <h1 className="animate-rise rise-1 mt-6 font-display text-5xl font-extrabold leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-7xl">
-                Optimize your hormones.
-                <span className="mt-2 block text-gradient-glow">
-                  Reclaim your edge.
-                </span>
+              <h1 className="animate-rise rise-1 mt-6 font-display text-5xl font-extrabold leading-[1.02] tracking-tight text-white sm:text-6xl">
+                Men&apos;s health care,
+                <span className="mt-1 block text-gradient-glow">done online.</span>
               </h1>
 
-              <p className="animate-rise rise-2 mt-7 max-w-xl text-lg leading-relaxed text-ink-300">
-                Doctor-trusted testosterone therapy and men&apos;s health
-                treatments — prescribed online by licensed providers and
-                delivered discreetly to your door. No waiting rooms. No
-                guesswork. No hassle.
+              <p className="animate-rise rise-2 mt-6 max-w-xl text-lg leading-relaxed text-ink-300">
+                Testosterone, ED, hair loss, weight loss, and recovery care from
+                licensed providers. Answer a few questions, meet your provider by
+                video, and get treatment delivered if it&apos;s right for you.
               </p>
 
-              <div className="animate-rise rise-3 mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <GetStarted size="lg" label="Start your visit" />
-                <ButtonLink
-                  href="/treatments"
-                  variant="outline"
-                  size="lg"
-                  className="border-white/20 bg-white/5 text-white hover:border-brand-400 hover:text-brand-300"
-                >
-                  Explore treatments
-                </ButtonLink>
+              <div className="animate-rise rise-3 mt-9">
+                <GetStarted size="lg" label="Start your online visit" />
+                <p className="mt-3 text-sm text-ink-400">
+                  Takes about 2 minutes. No office visit needed.
+                </p>
               </div>
 
-              <div className="animate-rise rise-4 mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-ink-400">
-                <span className="flex items-center gap-2">
-                  <ShieldCheck className="size-4 text-brand-400" />
-                  Licensed U.S. providers
-                </span>
-                <span className="flex items-center gap-2">
-                  <Check className="size-4 text-brand-400" />
-                  Free, discreet shipping
-                </span>
-              </div>
+              <ul className="animate-rise rise-4 mt-9 grid gap-3 text-sm text-ink-300 sm:grid-cols-3">
+                {[
+                  { icon: ShieldCheck, text: "Providers licensed in your state" },
+                  { icon: Pill, text: "Filled by licensed U.S. pharmacies" },
+                  { icon: Receipt, text: "Clear prices, shown upfront" },
+                ].map((t) => (
+                  <li key={t.text} className="flex items-start gap-2">
+                    <t.icon className="mt-0.5 size-4 shrink-0 text-brand-400" />
+                    {t.text}
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            {/* Right — floating product + glass chips */}
-            <div className="animate-rise rise-5 relative mx-auto w-full max-w-md lg:max-w-none">
-              <div
-                aria-hidden
-                className="animate-glow absolute left-1/2 top-1/2 size-[115%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-500/25 blur-[90px]"
-              />
-              <div className="animate-float relative">
-                <div className="ring-gradient overflow-hidden rounded-[2rem] bg-white/5 p-2 shadow-2xl backdrop-blur">
-                  <div className="relative aspect-square overflow-hidden rounded-[1.6rem] bg-ink-950">
-                    <Image
-                      src="/images/products/meds/testosterone-cypionate.webp"
-                      alt="TRT Boost testosterone treatment"
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 90vw, 480px"
-                      className="object-cover"
-                    />
-                  </div>
+            <div className="animate-rise rise-5 relative mx-auto w-full max-w-md">
+              <div className="ring-gradient overflow-hidden rounded-[2rem] bg-white/5 p-2 shadow-2xl backdrop-blur">
+                <div className="relative aspect-square overflow-hidden rounded-[1.6rem] bg-ink-950">
+                  <Image
+                    src="/images/products/meds/testosterone-cypionate.webp"
+                    alt="TRT Boost testosterone treatment"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 90vw, 440px"
+                    className="object-cover"
+                  />
                 </div>
-
-                {/* rating chip */}
-                <div className="absolute -left-3 top-8 hidden rounded-2xl border border-white/10 bg-ink-950/85 px-4 py-3 shadow-xl backdrop-blur sm:block">
-                  <div className="flex gap-0.5">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="size-3.5 fill-brand-400 text-brand-400" />
-                    ))}
-                  </div>
-                  <p className="mt-1 text-xs font-semibold text-white">
-                    Doctor-prescribed
-                  </p>
-                </div>
-
-                {/* price chip */}
-                <Link
-                  href="/treatments/trt"
-                  className="group absolute -bottom-4 right-2 flex items-center gap-3 rounded-2xl border border-white/10 bg-ink-950/85 px-4 py-3 shadow-xl backdrop-blur transition-colors hover:border-brand-400/50"
-                >
-                  <span>
-                    <span className="block text-[11px] uppercase tracking-wide text-ink-400">
-                      Testosterone therapy
-                    </span>
-                    <span className="block text-sm font-bold text-white">
-                      from {formatPrice(99)}
-                      <span className="font-medium text-ink-400">/mo</span>
-                    </span>
-                  </span>
-                  <span className="inline-flex size-8 items-center justify-center rounded-full bg-brand-500 text-ink-950 transition-transform group-hover:translate-x-0.5">
-                    <ArrowRight className="size-4" />
-                  </span>
-                </Link>
               </div>
+              <Link
+                href="/treatments/trt"
+                className="group absolute -bottom-4 right-2 flex items-center gap-3 rounded-2xl border border-white/10 bg-ink-950/85 px-4 py-3 shadow-xl backdrop-blur transition-colors hover:border-brand-400/50"
+              >
+                <span>
+                  <span className="block text-[11px] uppercase tracking-wide text-ink-400">
+                    Testosterone therapy
+                  </span>
+                  <span className="block text-sm font-bold text-white">
+                    from {formatPrice(99)}
+                    <span className="font-medium text-ink-400">/mo</span>
+                  </span>
+                </span>
+                <span className="inline-flex size-8 items-center justify-center rounded-full bg-brand-500 text-ink-950 transition-transform group-hover:translate-x-0.5">
+                  <ArrowRight className="size-4" />
+                </span>
+              </Link>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* trust marquee */}
-      <div className="hero-mesh">
-        <Marquee />
-      </div>
-
-      {/* stats band */}
-      <section className="hero-mesh relative overflow-hidden border-b border-white/10">
-        <Container className="relative">
-          <Reveal className="py-14 sm:py-16">
-            <Stats />
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* ============ TREATMENTS ============ */}
-      <section className="bg-white">
-        <Container className="py-20 sm:py-28">
+      {/* ============ PICK A TREATMENT ============ */}
+      <section id="treatments" className="scroll-mt-24 bg-white">
+        <Container className="py-20 sm:py-24">
           <Reveal>
             <SectionHeading
-              eyebrow="Treatments"
-              title={
-                <>
-                  Care for how men{" "}
-                  <span className="text-gradient">actually live</span>
-                </>
-              }
-              subtitle="Evidence-based treatments across hormones, sexual health, hair, weight, and recovery — all prescribed online by licensed providers."
+              eyebrow="Step 1"
+              title="What would you like help with?"
+              subtitle="Pick a treatment to see options and prices, or just start your visit and your provider will guide you."
             />
           </Reveal>
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {categories.map((c, i) => (
-              <Reveal key={c.slug} delay={i * 70}>
+              <Reveal key={c.slug} delay={i * 60}>
                 <CategoryCard category={c} />
               </Reveal>
             ))}
+            <Reveal delay={categories.length * 60}>
+              <div className="flex h-full flex-col justify-center rounded-2xl border border-dashed border-ink-200 bg-ink-50/60 p-8 text-center">
+                <p className="text-lg font-bold text-ink-900">Not sure where to start?</p>
+                <p className="mt-2 text-[15px] text-ink-500">
+                  Tell us what&apos;s going on and a provider will recommend a plan.
+                </p>
+                <div className="mt-6 flex justify-center">
+                  <GetStarted label="Start your visit" />
+                </div>
+              </div>
+            </Reveal>
           </div>
-          <div className="mt-10 text-center">
-            <ButtonLink href="/pricing" variant="ghost">
-              See full pricing
-              <ArrowRight className="size-4" />
-            </ButtonLink>
-          </div>
-        </Container>
-      </section>
-
-      {/* ============ PRODUCT SHOWCASE ============ */}
-      <section className="bg-ink-50/60">
-        <Container className="py-20 sm:py-24">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Pharmacy-grade"
-              title="Real treatments, delivered to your door"
-              subtitle="Prescription medications compounded and dispensed by licensed U.S. pharmacies — shipped free and discreet, with cold-chain protection when needed."
-            />
-          </Reveal>
-          <Reveal delay={120} className="mt-14">
-            <ProductShowcase />
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* ============ COMPARISON ============ */}
-      <section className="bg-white">
-        <Container className="py-20 sm:py-24">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Why switch"
-              title={
-                <>
-                  The old way, <span className="text-gradient">reinvented</span>
-                </>
-              }
-              subtitle="Everything you hated about getting care — gone. Here's how TRT Boost compares."
-            />
-          </Reveal>
-          <Reveal delay={120} className="mt-14">
-            <Comparison />
-          </Reveal>
         </Container>
       </section>
 
       {/* ============ HOW IT WORKS ============ */}
-      <section className="bg-ink-50/60">
+      <section id="how-it-works" className="scroll-mt-24 bg-ink-50/60">
         <Container className="py-20 sm:py-24">
           <Reveal>
             <SectionHeading
               eyebrow="How it works"
-              title="Real care in three simple steps"
-              subtitle="From first visit to ongoing treatment, everything happens online — on your schedule."
+              title="Four simple steps, all online"
+              subtitle="Everything happens from your phone or computer. You'll never need to visit an office."
             />
           </Reveal>
-          <Reveal delay={120} className="mt-14">
+          <Reveal delay={120} className="mt-12">
             <HowItWorks />
           </Reveal>
           <div className="mt-12 text-center">
@@ -245,8 +206,92 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* ============ STATE CHECKER ============ */}
+      {/* ============ PRICING SNAPSHOT ============ */}
+      <section id="pricing" className="scroll-mt-24 bg-white">
+        <Container className="py-20 sm:py-24">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Pricing"
+              title="Simple, upfront pricing"
+              subtitle="You'll know the price before you start. No insurance needed."
+            />
+          </Reveal>
+          <Reveal delay={120} className="mx-auto mt-12 max-w-3xl">
+            <div className="overflow-hidden rounded-2xl border border-ink-100 shadow-[var(--shadow-card)]">
+              <ul className="divide-y divide-ink-100">
+                {featured.map((f) => (
+                  <li key={f.href}>
+                    <Link
+                      href={f.href}
+                      className="group flex items-center justify-between gap-4 bg-white px-6 py-5 transition-colors hover:bg-brand-50/40"
+                    >
+                      <span>
+                        <span className="block text-xs font-semibold uppercase tracking-wider text-ink-400">
+                          {f.category}
+                        </span>
+                        <span className="mt-0.5 block font-semibold text-ink-900">
+                          {f.name}
+                        </span>
+                      </span>
+                      <span className="flex items-center gap-3">
+                        <span className="text-right">
+                          <span className="block text-xs text-ink-400">
+                            {f.multi ? "from" : "per fill"}
+                          </span>
+                          <span className="block text-lg font-bold text-ink-900">
+                            {formatPrice(f.price)}
+                          </span>
+                        </span>
+                        <ArrowRight className="size-4 text-ink-300 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-600" />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <p className="mt-4 text-center text-sm text-ink-500">
+              Prices are per fill. The provider visit and any lab work are
+              separate. Prescription required.
+            </p>
+            <div className="mt-6 text-center">
+              <ButtonLink href="/pricing" variant="ghost">
+                See all prices
+                <ArrowRight className="size-4" />
+              </ButtonLink>
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* ============ WHY ONLINE ============ */}
       <section className="bg-ink-50/60">
+        <Container className="py-20 sm:py-24">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Online only"
+              title="A clinic that fits in your pocket"
+            />
+          </Reveal>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {whyOnline.map((w, i) => (
+              <Reveal key={w.title} delay={i * 60}>
+                <div className="h-full rounded-2xl border border-ink-100 bg-white p-6">
+                  <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+                    <w.icon className="size-5" />
+                  </span>
+                  <h3 className="mt-4 text-lg font-bold text-ink-900">{w.title}</h3>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-ink-500">
+                    {w.body}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* ============ WHERE WE SERVE ============ */}
+      <section id="where-we-serve" className="scroll-mt-24 bg-white">
         <Container className="py-16 sm:py-20">
           <Reveal>
             <StateChecker />
@@ -254,105 +299,43 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* ============ LEARN TEASER ============ */}
-      <section className="bg-white">
-        <Container className="py-16 sm:py-24">
-          <Reveal>
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <SectionHeading
-                align="left"
-                eyebrow="Learn"
-                title={
-                  <>
-                    Men&apos;s health, <span className="text-gradient">decoded</span>
-                  </>
-                }
-                subtitle="Evidence-based guides, reviewed by our clinical team."
-              />
-              <ButtonLink href="/learn" variant="ghost" className="hidden sm:inline-flex">
-                All articles
-                <ArrowRight className="size-4" />
-              </ButtonLink>
-            </div>
-          </Reveal>
-          <div className="mt-12 grid gap-6 sm:grid-cols-3">
-            {articlesByDate.slice(0, 3).map((a, i) => (
-              <Reveal key={a.slug} delay={i * 70}>
-                <ArticleCard article={a} />
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* ============ BRAND LOCKUP ============ */}
-      <section className="bg-ink-50/60">
-        <Container className="py-16 sm:py-20">
-          <Reveal>
-            <div className="grid items-center gap-10 rounded-3xl border border-ink-100 bg-white p-8 sm:p-12 lg:grid-cols-2">
-              <div>
-                <Logo href={null} width={280} height={122} className="h-auto w-56" />
-                <h2 className="mt-6 text-3xl font-bold text-ink-900">
-                  Your health. Your confidence. Our commitment.
-                </h2>
-                <p className="mt-4 text-lg leading-relaxed text-ink-500">
-                  TRT Boost was built to make high-quality men&apos;s healthcare
-                  simple, private, and effective — pairing licensed clinicians
-                  with a seamless online experience and pharmacy-grade
-                  fulfillment.
-                </p>
-              </div>
-              <ul className="grid gap-4 sm:grid-cols-2">
-                {[
-                  "Licensed providers in your state",
-                  "Personalized, physician-guided plans",
-                  "Dispensed by licensed U.S. pharmacies",
-                  "Temperature-controlled cold-chain shipping",
-                  "Transparent pricing — no surprises",
-                  "Message your care team anytime",
-                ].map((v) => (
-                  <li
-                    key={v}
-                    className="flex items-start gap-3 rounded-xl border border-ink-100 bg-ink-50/60 p-4"
-                  >
-                    <Check className="mt-0.5 size-5 shrink-0 text-brand-600" />
-                    <span className="text-[15px] font-medium text-ink-800">{v}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
-
       {/* ============ FAQ ============ */}
-      <section className="bg-white">
+      <section id="faq" className="scroll-mt-24 bg-ink-50/60">
         <Container className="py-20 sm:py-24">
           <Reveal>
-            <SectionHeading
-              eyebrow="FAQ"
-              title="Questions, answered"
-              subtitle="Everything you need to know before your first visit."
-            />
+            <SectionHeading eyebrow="FAQ" title="Common questions" />
           </Reveal>
-          <Reveal delay={120} className="mt-14">
-            <FaqList items={faqs.slice(0, 6)} />
+          <Reveal delay={120} className="mt-12">
+            <FaqList items={homeFaqs} />
           </Reveal>
           <p className="mt-8 text-center text-sm text-ink-500">
-            Still curious?{" "}
+            More questions?{" "}
             <Link href="/faq" className="font-semibold text-brand-700 hover:underline">
-              Read all FAQs
+              See all FAQs
             </Link>{" "}
             or{" "}
             <Link href="/contact" className="font-semibold text-brand-700 hover:underline">
-              contact our team
+              contact us
             </Link>
             .
           </p>
         </Container>
       </section>
 
-      <CtaBand />
+      <CtaBand
+        title="Ready to get started?"
+        subtitle="Answer a few questions and book a video visit with a licensed provider. It takes about 2 minutes."
+      />
+
+      <section className="bg-white pb-10">
+        <Container>
+          <p className="flex items-center justify-center gap-2 text-center text-xs text-ink-400">
+            <Check className="size-3.5 text-brand-600" />
+            All treatments require a prescription. A licensed provider decides
+            whether treatment is appropriate for you.
+          </p>
+        </Container>
+      </section>
     </>
   );
 }
