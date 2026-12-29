@@ -6,7 +6,6 @@ import { Menu, X, MessageCircle } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/brand/Logo";
 import { GetStarted } from "@/components/GetStarted";
-import { SearchCommand } from "@/components/search/SearchCommand";
 import { CartButton } from "@/components/cart/CartButton";
 import { chatEnabled, headerNav, primaryNav } from "@/lib/site";
 import { cn } from "@/lib/cn";
@@ -35,7 +34,6 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2 lg:gap-3">
-            <SearchCommand />
             {chatEnabled && (
               <button
                 type="button"
@@ -48,7 +46,7 @@ export function Header() {
             )}
             <CartButton />
             <div className="hidden shrink-0 lg:block">
-              <GetStarted size="sm" />
+              <GetStarted size="sm" label="Start your visit" />
             </div>
 
             <button

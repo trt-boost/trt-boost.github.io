@@ -45,13 +45,10 @@ export type NavLink = { label: string; href: string };
 
 /** Curated set for the desktop top nav. */
 export const headerNav: NavLink[] = [
-  { label: "Treatments", href: "/treatments" },
-  { label: "How It Works", href: "/how-it-works" },
+  { label: "Treatments", href: "/#treatments" },
+  { label: "How It Works", href: "/#how-it-works" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Book", href: "/book" },
-  { label: "Labs", href: "/labs" },
-  { label: "Learn", href: "/learn" },
-  { label: "About", href: "/about" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 /** Full set used by the footer, mobile menu, and search. */
@@ -63,7 +60,7 @@ export const primaryNav: NavLink[] = [
   { label: "Lab Testing", href: "/labs" },
   { label: "Learn", href: "/learn" },
   { label: "About", href: "/about" },
-  { label: "Treatment Areas", href: "/treatment-areas" },
+  { label: "Where We Serve", href: "/treatment-areas" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];

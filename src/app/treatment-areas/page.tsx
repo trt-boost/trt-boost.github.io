@@ -8,14 +8,14 @@ import { SectionHeading } from "@/components/ui/Section";
 import { CtaBand } from "@/components/marketing/CtaBand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { GetStarted } from "@/components/GetStarted";
-import { states } from "@/lib/states";
+import { states, servedStatesSentence } from "@/lib/states";
 import { breadcrumbSchema } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Treatment Areas — Online Men's Health by State",
   description:
-    "TRT Boost connects men in Virginia, Maryland, Connecticut, Colorado, and Missouri with licensed providers for testosterone therapy, ED, weight loss, hair, and more. Find care in your state.",
+    "TRT Boost provides online men's health care in Virginia, Maryland, Connecticut, Colorado, and Missouri. Find care in your state.",
   alternates: { canonical: `${site.url}/treatment-areas` },
 };
 
@@ -33,10 +33,10 @@ export default function TreatmentAreasPage() {
         title={
           <>
             Doctor-trusted men&apos;s health,{" "}
-            <span className="text-gradient-glow">in your state</span>
+            <span className="text-gradient-glow">in five states</span>
           </>
         }
-        subtitle="TRT Boost serves patients with licensed providers in Virginia, Maryland, Connecticut, Colorado, and Missouri. Select your state to learn more."
+        subtitle={`TRT Boost currently provides online care to men in ${servedStatesSentence}. Select your state to learn more.`}
       >
         <GetStarted size="lg" label="Start your visit" />
       </PageHero>
@@ -45,7 +45,7 @@ export default function TreatmentAreasPage() {
         <Container className="py-14 sm:py-16">
           <SectionHeading
             align="left"
-            eyebrow="Licensed states"
+            eyebrow="Where we serve"
             title="Find care in your state"
           />
           <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
@@ -68,7 +68,7 @@ export default function TreatmentAreasPage() {
 
       <section className="bg-ink-50/60">
         <Container className="py-14 sm:py-20">
-          <SectionHeading eyebrow="How it works" title="The same simple process, everywhere" />
+          <SectionHeading eyebrow="How it works" title="The same simple process in every state we serve" />
           <div className="mt-12">
             <HowItWorks />
           </div>
